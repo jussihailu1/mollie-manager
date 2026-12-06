@@ -332,9 +332,9 @@ export async function getTenantMollieCapabilitySummary(tenantId: string) {
       cache: "no-store",
     });
     if (!response.ok) return { state: "unavailable" as const, paymentReady: false };
-    const body = (await response.json()) as { _embedded?: { capabilities?: Array<{ id?: unknown; status?: unknown }> } };
+    const body = (await response.json()) as { _embedded?: { capabilities?: Array<{ name?: unknown; status?: unknown }> } };
     const capabilities = body._embedded?.capabilities ?? [];
-    const payments = capabilities.find((entry) => entry.id === "payments");
+    const payments = capabilities.find((entry) => entry.name === "payments");
     const paymentReady = payments?.status === "enabled";
     return { state: paymentReady ? "ready" as const : "action_required" as const, paymentReady };
   } catch {
